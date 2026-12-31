@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "russianmetro:moscow_metro_logo",
+    "russianmetro:moscow_new_ticket_barrier_entrance",
+    "russianmetro:moscow_new_ticket_barrier_exit",
+    "russianmetro:moscow_new_ticket_barrier_side_cover",
+    "russianmetro:moscow_new_ticket_machine",
+    "russianmetro:moscow_old_infosos_stand",
+    "russianmetro:moscow_old_ticket_barrier_entrance",
+    "russianmetro:moscow_old_ticket_barrier_exit",
+    "russianmetro:moscow_old_ticket_barrier_side_cover",
+    "russianmetro:spb_horizontal_elevator_door",
+    "russianmetro:spb_horizontal_elevator_door_odd",
+    "russianmetro:train_stop_sign",
+    "russianmetro:train_stop_sign_1",
+    "russianmetro:train_stop_sign_2",
+    "russianmetro:train_stop_sign_3",
+    "russianmetro:train_stop_sign_4",
+    "russianmetro:train_stop_sign_5",
+    "russianmetro:train_stop_sign_6",
+    "russianmetro:train_stop_sign_7",
+    "russianmetro:train_stop_sign_8",
+    "russianmetro:train_stop_sign_9"
+  ]
+}

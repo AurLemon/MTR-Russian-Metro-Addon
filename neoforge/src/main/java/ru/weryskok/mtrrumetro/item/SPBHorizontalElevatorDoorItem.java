@@ -47,7 +47,9 @@ public class SPBHorizontalElevatorDoorItem extends Item implements IBlock {
             }
         }
 
-        context.getItemInHand().shrink(1);
+        if (context.getPlayer() == null || !context.getPlayer().isCreative()) {
+            context.getItemInHand().shrink(1);
+        }
         return InteractionResult.SUCCESS;
     }
 }

@@ -48,6 +48,8 @@ public class ThreeHighFacingBlock extends Block {
         if (!level.isClientSide) {
             level.setBlockAndUpdate(pos.above(), state.setValue(THIRD, IBlock.EnumThird.MIDDLE));
             level.setBlockAndUpdate(pos.above(2), state.setValue(THIRD, IBlock.EnumThird.UPPER));
+            level.blockUpdated(pos, net.minecraft.world.level.block.Blocks.AIR);
+            state.updateNeighbourShapes(level, pos, 3);
         }
     }
 

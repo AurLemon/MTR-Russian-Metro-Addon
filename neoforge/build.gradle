@@ -2,6 +2,8 @@ plugins {
     id "net.neoforged.moddev" version "2.0.141"
 }
 
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
 import org.gradle.api.file.DuplicatesStrategy
 
 def supportedMinecraftVersion = "1.21.1"
@@ -48,7 +50,30 @@ dependencies {
     implementation "maven.modrinth:minecraft-transit-railway:NEOFORGE-${rootProject.properties["mtrVersion_${supportedMinecraftVersion}_NeoForge"]}+${supportedMinecraftVersion}"
 }
 
+// Keep the shared, pre-1.21 recipe files usable by the other loaders.
+sourceSets.main.resources.exclude("data/russianmetro/recipes/**")
+def recipeFiles = fileTree("../fabric/src/main/resources/data/russianmetro/recipes") { include "*.json" }
+def generatedRecipes = layout.buildDirectory.dir("generated/russianmetroRecipes")
+def convertRecipes = tasks.register("convertRecipes") {
+    inputs.files(recipeFiles).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(generatedRecipes)
+    doLast {
+        def root = generatedRecipes.get().asFile
+        project.delete(root)
+        def directory = new File(root, "data/russianmetro/recipe")
+        directory.mkdirs()
+        recipeFiles.each { source ->
+            def recipe = new JsonSlurper().parse(source, "UTF-8")
+            if (recipe.result.item) {
+                recipe.result.id = recipe.result.remove("item")
+            }
+            new File(directory, source.name).setText(JsonOutput.toJson(recipe) + "\n", "UTF-8")
+        }
+    }
+}
+
 processResources {
+    from(convertRecipes)
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     inputs.property "minecraft_version", supportedMinecraftVersion
     inputs.property "mod_version", project.version
@@ -83,7 +108,7 @@ java {
 tasks.register("moveBuild") {
     doLast {
         delete fileTree("../build").matching {
-            include "**/*neoforge*"
+            include "${rootProject.name}-neoforge-*.jar"
         }
         copy {
             from "build/libs/${rootProject.name}-neoforge-${project.version}.jar"

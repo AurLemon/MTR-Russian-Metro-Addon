@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "russianmetro:moscow_new_ticket_barrier_entrance"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "russianmetro:blocks/moscow_new_ticket_barrier_entrance"
+}
