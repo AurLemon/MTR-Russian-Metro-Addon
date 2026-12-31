@@ -25,13 +25,25 @@ public class SPBHorizontalElevatorDoorItem extends Item implements IBlock {
     public InteractionResult useOn(UseOnContext context) {
         final int horizontalBlocks = odd ? 1 : 2;
         final Block doorBlock = (odd ? RMRBlocks.SPB_HORIZONTAL_ELEVATOR_DOOR_ODD : RMRBlocks.SPB_HORIZONTAL_ELEVATOR_DOOR).get();
-        if (ItemPSDAPGBase.blocksNotReplaceable(context, horizontalBlocks, 2, doorBlock)) {
-            return InteractionResult.FAIL;
-        }
-
         final Level level = context.getLevel();
         final Direction playerFacing = context.getHorizontalDirection();
         final BlockPos pos = context.getClickedPos().relative(context.getClickedFace());
+
+        // Validate the entire footprint before placing either column.
+        for (int x = 0; x < horizontalBlocks; x++) {
+            for (int y = 0; y < 2; y++) {
+                BlockPos target = pos.relative(playerFacing.getClockWise(), x).above(y);
+                if (level.isOutsideBuildHeight(target) || !level.getWorldBorder().isWithinBounds(target)
+                        || !level.hasChunkAt(target)) return InteractionResult.FAIL;
+                if (context.getPlayer() != null && (!level.mayInteract(context.getPlayer(), target)
+                        || !context.getPlayer().mayUseItemAt(target, context.getClickedFace(), context.getItemInHand()))) {
+                    return InteractionResult.FAIL;
+                }
+            }
+        }
+        if (ItemPSDAPGBase.blocksNotReplaceable(context, horizontalBlocks, 2, doorBlock)) {
+            return InteractionResult.FAIL;
+        }
 
         for (int x = 0; x < horizontalBlocks; x++) {
             final BlockPos newPos = pos.relative(playerFacing.getClockWise(), x);

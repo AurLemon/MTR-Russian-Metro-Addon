@@ -36,7 +36,8 @@ public class ThreeHighFacingBlock extends Block {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return IBlock.isReplaceable(context, Direction.UP, 3)
+        return !context.getLevel().isOutsideBuildHeight(context.getClickedPos().above(2))
+                && IBlock.isReplaceable(context, Direction.UP, 3)
                 ? defaultBlockState()
                 .setValue(FACING, context.getHorizontalDirection().getOpposite())
                 .setValue(THIRD, IBlock.EnumThird.LOWER)
@@ -65,11 +66,16 @@ public class ThreeHighFacingBlock extends Block {
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, net.minecraft.world.entity.player.Player player) {
         if (!level.isClientSide && player.isCreative()) {
-            switch (state.getValue(THIRD)) {
-                case MIDDLE -> IBlock.playerWillDestroyCreative(level, player, pos.below());
-                case UPPER -> IBlock.playerWillDestroyCreative(level, player, pos.below(2));
-                default -> {
-                }
+            int offset = switch (state.getValue(THIRD)) {
+                case UPPER -> 2;
+                case MIDDLE -> 1;
+                default -> 0;
+            };
+            BlockPos base = pos.below(offset);
+            BlockState lower = level.getBlockState(base);
+            if (offset > 0 && lower.is(this) && lower.getValue(THIRD) == IBlock.EnumThird.LOWER
+                    && lower.getValue(FACING) == state.getValue(FACING)) {
+                IBlock.playerWillDestroyCreative(level, player, base);
             }
         }
         return super.playerWillDestroy(level, pos, state, player);

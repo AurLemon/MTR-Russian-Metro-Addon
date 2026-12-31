@@ -93,13 +93,18 @@ public final class MoscowOldTicketBarrierBlock extends BlockTicketBarrier {
         active.put(gate, passage);
         BlockState pending = state.setValue(OPEN, EnumTicketBarrierOpen.PENDING)
                 .setValue(NORMAL_OPEN, GateState.NEUTRAL);
-        server.setBlockAndUpdate(gate, pending);
+        if (!server.setBlockAndUpdate(gate, pending)) {
+            active.remove(gate, passage);
+            return;
+        }
         server.scheduleTick(gate, this, RESET_TICKS);
         TicketSystem.passThrough(server, gate, player, entrance, !entrance,
                 SoundEvents.TICKET_BARRIER.get(), SoundEvents.TICKET_BARRIER_CONCESSIONARY.get(),
                 SoundEvents.TICKET_BARRIER.get(), SoundEvents.TICKET_BARRIER_CONCESSIONARY.get(),
-                RMRSoundEvents.MOSCOW_OLD_TICKET_BARRIER_FAIL.get(), false, result -> {
-                    if (active.get(gate) != passage || !server.hasChunkAt(gate) || server.getBlockState(gate) != pending) {
+                RMRSoundEvents.MOSCOW_OLD_TICKET_BARRIER_FAIL.get(), false, result -> server.getServer().execute(() -> {
+                    if (active.get(gate) != passage || server.getGameTime() >= passage.deadline()
+                            || player.isRemoved() || player.level() != server
+                            || !server.hasChunkAt(gate) || server.getBlockState(gate) != pending) {
                         return;
                     }
                     GateState indication = switch (result) {
@@ -108,7 +113,7 @@ public final class MoscowOldTicketBarrierBlock extends BlockTicketBarrier {
                         default -> GateState.NEUTRAL;
                     };
                     server.setBlockAndUpdate(gate, state.setValue(OPEN, result).setValue(NORMAL_OPEN, indication));
-                });
+                }));
     }
 
     @Override
