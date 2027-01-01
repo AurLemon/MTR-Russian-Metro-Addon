@@ -36,7 +36,11 @@ public class ThreeHighFacingBlock extends Block {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return !context.getLevel().isOutsideBuildHeight(context.getClickedPos().above(2))
+        BlockPos pos = context.getClickedPos();
+        Level level = context.getLevel();
+        if (context.getPlayer() != null && (!level.mayInteract(context.getPlayer(), pos.above())
+                || !level.mayInteract(context.getPlayer(), pos.above(2)))) return null;
+        return !level.isOutsideBuildHeight(pos.above(2))
                 && IBlock.isReplaceable(context, Direction.UP, 3)
                 ? defaultBlockState()
                 .setValue(FACING, context.getHorizontalDirection().getOpposite())
@@ -57,9 +61,21 @@ public class ThreeHighFacingBlock extends Block {
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         IBlock.EnumThird third = state.getValue(THIRD);
-        boolean invalid =
-                (direction == Direction.UP && third != IBlock.EnumThird.UPPER || direction == Direction.DOWN && third != IBlock.EnumThird.LOWER)
-                && !neighborState.is(this);
+        IBlock.EnumThird expected = switch (direction) {
+            case UP -> switch (third) {
+                case LOWER -> IBlock.EnumThird.MIDDLE;
+                case MIDDLE -> IBlock.EnumThird.UPPER;
+                default -> null;
+            };
+            case DOWN -> switch (third) {
+                case UPPER -> IBlock.EnumThird.MIDDLE;
+                case MIDDLE -> IBlock.EnumThird.LOWER;
+                default -> null;
+            };
+            default -> null;
+        };
+        boolean invalid = expected != null && (!neighborState.is(this) || neighborState.getValue(FACING) != state.getValue(FACING)
+                || neighborState.getValue(THIRD) != expected);
         return invalid ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : state;
     }
 

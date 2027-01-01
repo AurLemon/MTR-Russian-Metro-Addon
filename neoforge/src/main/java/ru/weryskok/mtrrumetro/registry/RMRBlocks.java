@@ -7,7 +7,6 @@ import java.util.function.Supplier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
@@ -31,47 +30,47 @@ public final class RMRBlocks {
     private static final Map<String, DeferredItem<BlockItem>> BLOCK_ITEMS = new LinkedHashMap<>();
 
     public static final DeferredBlock<Block> MOSCOW_OLD_TICKET_BARRIER_ENTRANCE =
-            register("moscow_old_ticket_barrier_entrance", () -> new MoscowOldTicketBarrierBlock(baseProperties(3.0F).noOcclusion().lightLevel(state -> 5), true));
+            register("moscow_old_ticket_barrier_entrance", () -> new MoscowOldTicketBarrierBlock(baseProperties(), true));
     public static final DeferredBlock<Block> MOSCOW_OLD_TICKET_BARRIER_EXIT =
-            register("moscow_old_ticket_barrier_exit", () -> new MoscowOldTicketBarrierBlock(baseProperties(3.0F).noOcclusion().lightLevel(state -> 5), false));
+            register("moscow_old_ticket_barrier_exit", () -> new MoscowOldTicketBarrierBlock(baseProperties(), false));
     public static final DeferredBlock<Block> MOSCOW_OLD_TICKET_BARRIER_SIDE_COVER =
-            register("moscow_old_ticket_barrier_side_cover", () -> new MoscowOldTicketBarrierSideCoverBlock(baseProperties(3.0F).noOcclusion().lightLevel(state -> 5)));
+            register("moscow_old_ticket_barrier_side_cover", () -> new MoscowOldTicketBarrierSideCoverBlock(baseProperties().noOcclusion().lightLevel(state -> 5)));
     public static final DeferredBlock<Block> MOSCOW_NEW_TICKET_BARRIER_ENTRANCE =
-            register("moscow_new_ticket_barrier_entrance", () -> new MoscowNewTicketBarrierBlock(baseProperties(3.0F).noOcclusion().lightLevel(state -> 5), true));
+            register("moscow_new_ticket_barrier_entrance", () -> new MoscowNewTicketBarrierBlock(baseProperties(), true));
     public static final DeferredBlock<Block> MOSCOW_NEW_TICKET_BARRIER_EXIT =
-            register("moscow_new_ticket_barrier_exit", () -> new MoscowNewTicketBarrierBlock(baseProperties(3.0F).noOcclusion().lightLevel(state -> 5), false));
+            register("moscow_new_ticket_barrier_exit", () -> new MoscowNewTicketBarrierBlock(baseProperties(), false));
     public static final DeferredBlock<Block> MOSCOW_NEW_TICKET_BARRIER_SIDE_COVER =
-            register("moscow_new_ticket_barrier_side_cover", () -> new MoscowNewTicketBarrierSideCoverBlock(baseProperties(3.0F).noOcclusion().lightLevel(state -> 5)));
+            register("moscow_new_ticket_barrier_side_cover", () -> new MoscowNewTicketBarrierSideCoverBlock(baseProperties().noOcclusion().lightLevel(state -> 5)));
     public static final DeferredBlock<Block> MOSCOW_NEW_TICKET_MACHINE =
-            register("moscow_new_ticket_machine", () -> new MoscowNewTicketMachineBlock(baseProperties(3.0F).noOcclusion().lightLevel(state -> 5)));
+            register("moscow_new_ticket_machine", () -> new MoscowNewTicketMachineBlock(baseProperties().noOcclusion()));
     public static final DeferredBlock<Block> MOSCOW_METRO_LOGO =
-            register("moscow_metro_logo", () -> new FacingBlock(baseProperties(2.0F).noOcclusion().lightLevel(state -> 14)));
+            register("moscow_metro_logo", () -> new FacingBlock(baseProperties().noOcclusion().lightLevel(state -> 14)));
     public static final DeferredBlock<Block> MOSCOW_OLD_INFOSOS_STAND =
-            register("moscow_old_infosos_stand", () -> new ThreeHighFacingBlock(baseProperties(2.0F).noOcclusion()));
+            register("moscow_old_infosos_stand", () -> new ThreeHighFacingBlock(baseProperties().noOcclusion()));
     public static final DeferredBlock<Block> TRAIN_STOP_SIGN =
-            register("train_stop_sign", () -> new TrainStopSignBlock(baseProperties(2.0F).noOcclusion()));
+            register("train_stop_sign", () -> new TrainStopSignBlock(baseProperties().noOcclusion()));
     public static final DeferredBlock<Block> TRAIN_STOP_SIGN_1 =
-            register("train_stop_sign_1", () -> new TrainStopSignBlock(baseProperties(2.0F).noOcclusion()));
+            register("train_stop_sign_1", () -> new TrainStopSignBlock(baseProperties().noOcclusion()));
     public static final DeferredBlock<Block> TRAIN_STOP_SIGN_2 =
-            register("train_stop_sign_2", () -> new TrainStopSignBlock(baseProperties(2.0F).noOcclusion()));
+            register("train_stop_sign_2", () -> new TrainStopSignBlock(baseProperties().noOcclusion()));
     public static final DeferredBlock<Block> TRAIN_STOP_SIGN_3 =
-            register("train_stop_sign_3", () -> new TrainStopSignBlock(baseProperties(2.0F).noOcclusion()));
+            register("train_stop_sign_3", () -> new TrainStopSignBlock(baseProperties().noOcclusion()));
     public static final DeferredBlock<Block> TRAIN_STOP_SIGN_4 =
-            register("train_stop_sign_4", () -> new TrainStopSignBlock(baseProperties(2.0F).noOcclusion()));
+            register("train_stop_sign_4", () -> new TrainStopSignBlock(baseProperties().noOcclusion()));
     public static final DeferredBlock<Block> TRAIN_STOP_SIGN_5 =
-            register("train_stop_sign_5", () -> new TrainStopSignBlock(baseProperties(2.0F).noOcclusion()));
+            register("train_stop_sign_5", () -> new TrainStopSignBlock(baseProperties().noOcclusion()));
     public static final DeferredBlock<Block> TRAIN_STOP_SIGN_6 =
-            register("train_stop_sign_6", () -> new TrainStopSignBlock(baseProperties(2.0F).noOcclusion()));
+            register("train_stop_sign_6", () -> new TrainStopSignBlock(baseProperties().noOcclusion()));
     public static final DeferredBlock<Block> TRAIN_STOP_SIGN_7 =
-            register("train_stop_sign_7", () -> new TrainStopSignBlock(baseProperties(2.0F).noOcclusion()));
+            register("train_stop_sign_7", () -> new TrainStopSignBlock(baseProperties().noOcclusion()));
     public static final DeferredBlock<Block> TRAIN_STOP_SIGN_8 =
-            register("train_stop_sign_8", () -> new TrainStopSignBlock(baseProperties(2.0F).noOcclusion()));
+            register("train_stop_sign_8", () -> new TrainStopSignBlock(baseProperties().noOcclusion()));
     public static final DeferredBlock<Block> TRAIN_STOP_SIGN_9 =
-            register("train_stop_sign_9", () -> new TrainStopSignBlock(baseProperties(2.0F).noOcclusion()));
+            register("train_stop_sign_9", () -> new TrainStopSignBlock(baseProperties().noOcclusion()));
     public static final DeferredBlock<Block> SPB_HORIZONTAL_ELEVATOR_DOOR =
-            registerBlockOnly("spb_horizontal_elevator_door", () -> new SPBHorizontalElevatorDoorBlock(baseProperties(3.0F).noOcclusion(), false));
+            registerBlockOnly("spb_horizontal_elevator_door", () -> new SPBHorizontalElevatorDoorBlock(baseProperties().noOcclusion(), false));
     public static final DeferredBlock<Block> SPB_HORIZONTAL_ELEVATOR_DOOR_ODD =
-            registerBlockOnly("spb_horizontal_elevator_door_odd", () -> new SPBHorizontalElevatorDoorBlock(baseProperties(3.0F).noOcclusion(), true));
+            registerBlockOnly("spb_horizontal_elevator_door_odd", () -> new SPBHorizontalElevatorDoorBlock(baseProperties().noOcclusion(), true));
 
     private RMRBlocks() {
     }
@@ -95,11 +94,11 @@ public final class RMRBlocks {
         return BLOCKS.register(name, supplier);
     }
 
-    private static BlockBehaviour.Properties baseProperties(float strength) {
+    // Match MTR 4.0 createDefaultBlockSettings(true). The MTR gate and machine constructors supply light level 5.
+    private static BlockBehaviour.Properties baseProperties() {
         return BlockBehaviour.Properties.of()
-                .strength(strength)
-                .sound(SoundType.METAL)
+                .strength(3.0F)
                 .pushReaction(PushReaction.BLOCK)
-                .requiresCorrectToolForDrops();
+                .forceSolidOn();
     }
 }

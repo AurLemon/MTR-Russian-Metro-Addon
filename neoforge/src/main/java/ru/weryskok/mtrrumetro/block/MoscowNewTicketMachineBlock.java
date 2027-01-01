@@ -2,7 +2,12 @@ package ru.weryskok.mtrrumetro.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
@@ -18,6 +23,40 @@ public final class MoscowNewTicketMachineBlock extends BlockTicketMachine {
         registerDefaultState(defaultBlockState()
                 .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH)
                 .setValue(HALF, IBlock.DoubleBlockHalf.LOWER));
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockPos upper = context.getClickedPos().above();
+        Level level = context.getLevel();
+        if (level.isOutsideBuildHeight(upper) || context.getPlayer() != null && !level.mayInteract(context.getPlayer(), upper)) {
+            return null;
+        }
+        return super.getStateForPlacement(context);
+    }
+
+    private boolean matchesOtherHalf(BlockState state, BlockState other) {
+        return other.is(this) && state.getValue(HALF) != other.getValue(HALF)
+                && state.getValue(BlockStateProperties.HORIZONTAL_FACING) == other.getValue(BlockStateProperties.HORIZONTAL_FACING);
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        Direction partner = state.getValue(HALF) == IBlock.DoubleBlockHalf.UPPER ? Direction.DOWN : Direction.UP;
+        if (direction == partner && !matchesOtherHalf(state, neighborState)) {
+            return Blocks.AIR.defaultBlockState();
+        }
+        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+
+    @Override
+    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        // MTR's DoubleVerticalBlock otherwise clears the block below an orphaned upper half.
+        if (!level.isClientSide && player.isCreative() && state.getValue(HALF) == IBlock.DoubleBlockHalf.UPPER
+                && !matchesOtherHalf(state, level.getBlockState(pos.below()))) {
+            return state;
+        }
+        return super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override
