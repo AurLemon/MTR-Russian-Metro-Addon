@@ -1,5 +1,7 @@
 package ru.weryskok.mtrrumetro.block;
 
+import java.util.function.Function;
+import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
@@ -17,12 +19,19 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.mtr.block.IBlock;
 
 public class ThreeHighFacingBlock extends Block {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final EnumProperty<IBlock.EnumThird> THIRD = IBlock.THIRD;
+
+    // The wider foot and protective rail are present only on the bottom model.
+    private static final Function<Direction, VoxelShape> LOWER_SHAPE = Util.memoize(facing -> Shapes.or(
+            IBlock.getVoxelShapeByDirection(2, 0, 6.7, 14, 16, 9.3, facing),
+            IBlock.getVoxelShapeByDirection(0, 0, 3.4, 16, 1, 12.65, facing),
+            IBlock.getVoxelShapeByDirection(1.3, 4.3, 5.65, 14.7, 5.2, 10.4, facing)));
 
     public ThreeHighFacingBlock(BlockBehaviour.Properties properties) {
         super(properties);

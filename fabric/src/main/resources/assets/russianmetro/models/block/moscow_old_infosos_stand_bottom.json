@@ -962,7 +962,7 @@
 						1.77778,
 						6.37037
 					],
-					"texture": "#missing"
+					"texture": "#0"
 				},
 				"east": {
 					"uv": [
@@ -980,7 +980,7 @@
 						1.77778,
 						6.37037
 					],
-					"texture": "#missing"
+					"texture": "#0"
 				},
 				"west": {
 					"uv": [
@@ -1007,7 +1007,7 @@
 						1.77778,
 						0.14815
 					],
-					"texture": "#missing"
+					"texture": "#0"
 				}
 			}
 		}

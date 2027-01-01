@@ -15,7 +15,7 @@ public class MoscowNewTicketBarrierSideCoverBlock extends FacingBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return IBlock.getVoxelShapeByDirection(12.4, 0, -3.6, 16, 18, 21.2, state.getValue(FACING));
+        return MoscowNewTicketBarrierBlock.BODY_OUTLINE.apply(state.getValue(FACING));
     }
 
     @Override
