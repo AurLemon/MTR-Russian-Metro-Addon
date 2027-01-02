@@ -16,6 +16,10 @@ JDK 21，NeoForge 1.21.1，编译基线为官方 MTR 4.1.0-beta.2。buildSrc 还
 bash gradlew -Pminecraft_version=1.21.1 :neoforge:assemble
 ```
 
+## 本地修订（2027-01-03）
+
+- 在共用资源 `fabric/src/main/resources/assets/russianmetro/lang/zh_cn.json` 补齐 23 条简体中文翻译，覆盖创造物品栏、莫斯科新旧闸机及侧盖、自动售票机、求助立柱、地铁标志、首节车厢停车标与圣彼得堡“水平电梯”双列/单列站台门，由 NeoForge 打包直接引入。Mac 构建通过，已核对 JAR 内的 23 条键。隔离服验证了单双列门独立锁定与解锁，未逐项检查物品名称。
+
 ## 4.0.0-2.0.0 Compat 2（2027-01-01）
 
 Minecraft 1.21.1 / NeoForge 21.1.234 / MTR 4.1.0。构建依赖锁定 4.1.0-beta.2。维护版本在上游版本后追加 `-compat-2`，Release 附件另标 MC 与 MTR 版本。双端同时替换旧文件，避免同时加载两份。
